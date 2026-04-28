@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <title>Alejandro Castro | Portafolio</title>
+
+  <!-- SEO & Social -->
+  <meta name="description" content="Alejandro Castro — Desarrollador Full Stack en Medellín, Colombia. Proyectos web con C#/.NET, JavaScript, SQL y más.">
+  <meta name="author" content="Alejandro Castro">
+  <meta property="og:title" content="Alejandro Castro | Portafolio">
+  <meta property="og:description" content="Desarrollador Full Stack en Medellín. Proyectos reales, stack moderno y enfoque en soluciones eficientes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/Foto_Hoja_de_Vida.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- PROGRESS BAR -->
+  <div id="progress-bar"></div>
+
+  <!-- BACK TO TOP -->
+  <a href="#hero" id="back-top"><i class="fa-solid fa-chevron-up"></i></a>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="wrap nav-inner">
+      <a href="#hero" class="nav-logo">alejandro<span>.dev</span></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#sobre-mi" data-i18n="nav.about">About</a></li>
+          <li><a href="#tecnologias" data-i18n="nav.stack">Stack</a></li>
+          <li><a href="#experiencia" data-i18n="nav.exp">Exp.</a></li>
+          <li><a href="#proyectos" data-i18n="nav.work">Work</a></li>
+          <li><a href="#formacion" data-i18n="nav.edu">Edu.</a></li>
+          <li><a href="#contacto" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Selector de idioma">
+          <button type="button" data-lang="es">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="wrap hero-content">
+      <div class="hero-tag" data-i18n="hero.tag">Disponible para proyectos</div>
+      <h1 class="hero-name">Alejandro<br><span class="accent">Castro V.</span></h1>
+      <p class="hero-role"><span class="bracket">{ </span><span data-i18n="hero.role">Desarrollador Full Stack</span><span class="bracket"> }</span></p>
+      <p class="hero-email"><i class="fa-solid fa-envelope" style="margin-right:6px"></i>alejocastro3063088@gmail.com</p>
+      <p class="hero-bio" data-i18n-html="hero.bio">
+        Desarrollador de software en formación, enfocado en crear soluciones tecnológicas que <strong>resuelvan problemas reales</strong>. Comprometido con el desarrollo de aplicaciones eficientes, escalables y basadas en buenas prácticas.
+      </p>
+      <div class="hero-cta">
+        <a href="mailto:alejocastro3063088@gmail.com" class="btn-primary">
+          <i class="fa-solid fa-envelope"></i> <span data-i18n="hero.cta.contact">Contactar</span>
+        </a>
+        <a href="cv/Alejandro_Castro_CV.pdf" download class="btn-ghost">
+          <i class="fa-solid fa-download"></i> <span data-i18n="hero.cta.cv">Descargar CV</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">3+</div>
+          <div class="stat-label" data-i18n="hero.stats.projects">Proyectos</div>
+        </div>
+        <div>
+          <div class="stat-num">8+</div>
+          <div class="stat-label" data-i18n="hero.stats.tech">Tecnologías</div>
+        </div>
+        <div>
+          <div class="stat-num">Medellín</div>
+          <div class="stat-label" data-i18n="hero.stats.location">Colombia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT SECTION -->
+  <section id="sobre-mi">
+    <div class="wrap">
+      <div class="reveal about-header-row">
+        <div class="section-label"><span data-i18n="about.label">About me</span></div>
+      </div>
+      <div class="about-grid">
+        <!-- Texto primero -->
+        <div class="reveal from-left about-text">
+          <div class="location-tag">
+            <i class="fa-solid fa-location-dot"></i>
+            <span data-i18n="about.location">Medellín, Colombia</span>
+          </div>
+            <p data-i18n="about.p1">
+            Soy desarrollador de software en formación, enfocado en crear soluciones tecnológicas para problemas reales, con bases sólidas en lógica y programación orientada a objetos.
+            </p>
+            <p data-i18n="about.p2">
+            Tengo experiencia en desarrollo de aplicaciones web y consumo de APIs, trabajando con tecnologías como C#, JavaScript, SQL, HTML y CSS.
+            </p>
+            <p data-i18n="about.p3">
+            Me encuentro en constante aprendizaje, enfocado en construir aplicaciones eficientes, escalables y alineadas con buenas prácticas.
+            </p>
+        </div>
+
+        <!-- Imagen después -->
+        <div class="reveal from-right about-photo-wrap">
+          <h2 class="section-title about-photo-title" data-i18n="about.title">Quién soy</h2>
+          <div class="photo-frame">
+            <img src="img/Foto_Hoja_de_Vida.png" alt="Alejandro Castro"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="photo-placeholder" style="display:none">
+              <i class="fa-solid fa-user"></i>
+              <p>foto_perfil.png</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TECH STACK SECTION -->
+  <section id="tecnologias">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="section-label"><span data-i18n="tech.label">Tech Stack</span></div>
+        <h2 class="section-title" data-i18n="tech.title">Tecnologías</h2>
+        <p class="section-sub" data-i18n="tech.sub">Las herramientas que uso para construir soluciones robustas de extremo a extremo.</p>
+      </div>
+      <div class="tech-grid stagger-children">
+        <div class="tech-card">
+          <i class="devicon-html5-plain colored"></i>
+          <span>HTML</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-css3-plain colored"></i>
+          <span>CSS</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-javascript-plain colored"></i>
+          <span>JS</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-csharp-plain colored"></i>
+          <span>C#</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-java-plain colored"></i>
+          <span>Java</span>
+        </div>
+        <div class="tech-card">
+          <i class="devicon-microsoftsqlserver-plain colored"></i>
+          <span>SQL Server</span>
+        </div>
+        <div class="tech-card">
+          <div class="tech-img-wrap">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-plain.svg"
+                 class="dotnet-img" alt=".NET Core">
+          </div>
+          <span>.NET Core</span>
+        </div>
+        <div class="tech-card">
+          <div class="tech-img-wrap" style="display:flex;justify-content:center;">
+            <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" style="width:2rem;height:2rem">
+              <rect width="40" height="40" rx="6" fill="#217346"/>
+              <text x="5" y="27" font-size="15" font-weight="bold" fill="white" font-family="Arial">XLS</text>
+            </svg>
+          </div>
+          <span>Excel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE SECTION -->
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="section-label"><span data-i18n="exp.label">Experience</span></div>
+        <h2 class="section-title" data-i18n="exp.title">Experiencia</h2>
+        <p class="section-sub" data-i18n="exp.sub">Mi trayectoria profesional construyendo habilidades técnicas y blandas.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-date" data-i18n="exp.ups.date">Servicio al Cliente</div>
+          <div class="timeline-card">
+            <div class="timeline-company">
+              <img src="img/UPS.png" class="company-logo" alt="UPS"
+                onerror="this.style.background='#1a1a2e';this.src=''">
+              <div>
+                <div class="company-name">UPS</div>
+                <div class="company-role" data-i18n="exp.ups.role">Agente de Servicio al Cliente</div>
+              </div>
+            </div>
+            <div class="timeline-desc">
+            <ul>
+            <li data-i18n="exp.ups.li1">Atención y soporte a clientes en la gestión de envíos, brindando soluciones efectivas ante retrasos, pérdidas y procesos aduaneros.</li>
+            <li data-i18n="exp.ups.li2">Análisis y seguimiento de casos para identificar causas de incidencias y garantizar una resolución oportuna.</li>
+            <li data-i18n="exp.ups.li3">Comunicación constante con clientes y equipos internos para asegurar claridad en la información y satisfacción del usuario.</li>
+            <li data-i18n="exp.ups.li4">Gestión de incidencias relacionadas con logística, optimizando tiempos de respuesta y mejorando la experiencia del cliente.</li>
+            </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date" data-i18n="exp.voluntad.date">Desarrollo web</div>
+          <div class="timeline-card">
+            <div class="timeline-company">
+              <img src="img/voluntad.png" class="company-logo" alt="Voluntad Abogados"
+                onerror="this.style.background='#1a1a2e';this.src=''">
+              <div>
+                <div class="company-name">Voluntad Abogados</div>
+                <div class="company-role" data-i18n="exp.voluntad.role">Automatización de procesos y desarrollo web</div>
+              </div>
+            </div>
+
+            <div class="timeline-desc">
+              <ul>
+                <li data-i18n="exp.voluntad.li1">Automatización de procesos en Excel según las necesidades del cliente, optimizando tiempos y reduciendo tareas manuales.</li>
+                <li data-i18n="exp.voluntad.li2">Diseño y desarrollo de una página web funcional, orientada a la experiencia del usuario y presentación profesional de servicios legales.</li>
+                <li data-i18n="exp.voluntad.li3">Análisis de requerimientos para proponer soluciones tecnológicas alineadas con los procesos del negocio.</li>
+                <li data-i18n="exp.voluntad.li4">Mejora continua de procesos mediante herramientas digitales, incrementando la eficiencia operativa.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS SECTION -->
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="section-label"><span data-i18n="proj.label">Projects</span></div>
+        <h2 class="section-title" data-i18n="proj.title">Proyectos</h2>
+        <p class="section-sub" data-i18n="proj.sub">Proyectos reales en producción — desplegados y disponibles para explorar.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-icon logo"><img src="img/CastroStore.png" alt="CastroStore"></div>
+          <div class="project-content">
+            <div class="project-name">CastroStore <span class="project-badge">Full Stack</span></div>
+            <div class="project-desc" data-i18n="proj.castrostore.desc">
+              Plataforma de e-commerce completa con frontend en React y backend en Node.js/Express. Incluye catálogo de productos, carrito de compras, autenticación con JWT y persistencia en PostgreSQL bajo arquitectura limpia.
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">React</span>
+              <span class="project-tag">React Router</span>
+              <span class="project-tag">Axios</span>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">Express</span>
+              <span class="project-tag">PostgreSQL</span>
+              <span class="project-tag">JWT</span>
+              <span class="project-tag">bcrypt</span>
+            </div>
+            <div class="project-links">
+              <a href="https://castrostore-frontend.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="proj.link.demo">Ver demo</span>
+              </a>
+              <a href="https://github.com/Alejandro401732/castrostore-frontend" target="_blank" rel="noopener noreferrer" class="project-link ghost" aria-label="Código frontend en GitHub">
+                <i class="fa-brands fa-github"></i> Frontend
+              </a>
+              <a href="https://github.com/Alejandro401732/castrostore-backend" target="_blank" rel="noopener noreferrer" class="project-link ghost" aria-label="Código backend en GitHub">
+                <i class="fa-brands fa-github"></i> Backend
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-icon logo"><img src="img/voluntad.png" alt="Voluntad Abogados"></div>
+          <div class="project-content">
+            <div class="project-name">Voluntad Abogados</div>
+            <div class="project-desc" data-i18n="proj.voluntad.desc">
+              Sitio web corporativo para un bufete de abogados en Itagüí. Presenta áreas de práctica, servicios legales y un formulario de contacto con envío de correo automatizado vía Nodemailer para agendar consultas.
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">SCSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">Nodemailer</span>
+              <span class="project-tag">Vercel</span>
+            </div>
+            <div class="project-links">
+              <a href="https://sitio-web-beryl.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="proj.link.demo">Ver demo</span>
+              </a>
+              <a href="https://github.com/Alejandro401732/landing-abogados" target="_blank" rel="noopener noreferrer" class="project-link ghost">
+                <i class="fa-brands fa-github"></i> <span data-i18n="proj.link.code">Ver código</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-icon logo"><img src="img/Pelicula.png" alt="API Movies"></div>
+          <div class="project-content">
+            <div class="project-name">API Movies <span class="project-badge">Full Stack</span></div>
+            <div class="project-desc" data-i18n="proj.apimovies.desc">
+              Plataforma full stack para catálogo de películas. Backend en .NET 8 con Entity Framework Core, autenticación JWT y BCrypt; expone endpoints para películas, categorías, ratings, comentarios y favoritos. Cliente público y panel administrativo construidos con HTML, CSS y JavaScript vanilla, con CRUD y moderación protegidos por roles.
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">C#</span>
+              <span class="project-tag">.NET 8</span>
+              <span class="project-tag">EF Core</span>
+              <span class="project-tag">SQL Server</span>
+              <span class="project-tag">JWT</span>
+              <span class="project-tag">BCrypt</span>
+              <span class="project-tag">Swagger</span>
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Alejandro401732/api-movies-backend" target="_blank" rel="noopener noreferrer" class="project-link ghost" aria-label="Repositorio backend en GitHub">
+                <i class="fa-brands fa-github"></i> Backend
+              </a>
+              <a href="https://github.com/Alejandro401732/api-movies-public" target="_blank" rel="noopener noreferrer" class="project-link ghost" aria-label="Repositorio frontend público en GitHub">
+                <i class="fa-brands fa-github"></i> <span data-i18n="proj.apimovies.public">Frontend público</span>
+              </a>
+              <a href="https://github.com/Alejandro401732/api-movies-admin" target="_blank" rel="noopener noreferrer" class="project-link ghost" aria-label="Repositorio panel admin en GitHub">
+                <i class="fa-brands fa-github"></i> Admin
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EDUCATION SECTION -->
+  <section id="formacion">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="section-label"><span data-i18n="edu.label">Education</span></div>
+        <h2 class="section-title" data-i18n="edu.title">Formación</h2>
+        <p class="section-sub" data-i18n="edu.sub">Base académica que respalda mi crecimiento técnico y profesional.</p>
+      </div>
+      <div class="edu-grid stagger-children">
+        <div class="edu-card">
+          <img src="img/sena.png" class="edu-logo" alt="SENA"
+            onerror="this.style.display='none'">
+          <div class="edu-school">SENA</div>
+          <div class="edu-degree" data-i18n="edu.sena.degree">Tecnólogo en Gestión Logística</div>
+          <span class="badge" data-i18n="edu.sena.badge">Graduado 2019</span>
+        </div>
+        <div class="edu-card">
+          <img src="img/itm.png" class="edu-logo" alt="ITM"
+            onerror="this.style.display='none'">
+          <div class="edu-school" data-i18n="edu.itm.school">ITM — Instituto Tecnológico Metropolitano</div>
+          <div class="edu-degree" data-i18n="edu.itm.degree">Tecnología en Desarrollo de Software</div>
+          <span class="badge active" data-i18n="edu.itm.badge">En curso</span>
+        </div>
+      </div>
+      <div class="certs-wrap reveal">
+        <div class="certs-title" data-i18n="edu.skills.title">Skills destacados</div>
+        <div class="certs-list stagger-children">
+          <span class="cert-tag">C# / .NET Core</span>
+          <span class="cert-tag">Java</span>
+          <span class="cert-tag">JavaScript</span>
+          <span class="cert-tag">SQL Server</span>
+          <span class="cert-tag">HTML / CSS</span>
+          <span class="cert-tag" data-i18n="edu.skills.excel">Excel Avanzado</span>
+          <span class="cert-tag" data-i18n="edu.skills.service">Servicio al Cliente</span>
+          <span class="cert-tag" data-i18n="edu.skills.logistics">Gestión Logística</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contacto">
+    <div class="wrap">
+      <div class="contact-inner reveal">
+        <div class="section-label"><span data-i18n="contact.label">Contact</span></div>
+        <h2 class="section-title" data-i18n="contact.title">¿Hablamos?</h2>
+        <p class="section-sub" data-i18n="contact.sub">
+          Estoy abierto a oportunidades en desarrollo full stack, proyectos freelance, trabajar en empresas y contrato de prácticas con la universidad.
+        </p>
+        <div class="contact-buttons">
+          <a href="mailto:alejocastro3063088@gmail.com" class="btn-primary">
+            <i class="fa-solid fa-envelope"></i>
+            <span data-i18n="contact.send">Enviar email</span>
+          </a>
+          <a href="cv/Alejandro_Castro_CV.pdf" download class="btn-ghost">
+            <i class="fa-solid fa-download"></i>
+            <span data-i18n="contact.cv">Descargar CV</span>
+          </a>
+        </div>
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/alejandro-castro-128343366/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/Alejandro401732" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <p data-i18n-html="footer.text">© 2026 <span>Alejandro Castro</span> — Diseñado y construido desde Medellín</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
