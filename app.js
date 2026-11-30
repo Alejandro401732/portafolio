@@ -206,6 +206,13 @@ const translations = {
     "contact.sub": "Busco oportunidades como desarrollador full stack o backend .NET, en empresa o como freelance. Si tienes una vacante o un proyecto, escríbeme.",
     "contact.send": "Enviar email",
     "contact.cv": "Descargar CV",
+    "mail.title": "Escríbeme",
+    "mail.sub": "Elige cómo quieres enviarme el correo:",
+    "mail.gmail": "Abrir en Gmail",
+    "mail.outlook": "Abrir en Outlook",
+    "mail.app": "Usar mi app de correo",
+    "mail.copy": "Copiar correo",
+    "mail.copied": "¡Correo copiado!",
 
     "footer.text": "© 2026 <span>Alejandro Castro</span> — Diseñado y construido desde Medellín"
   },
@@ -287,6 +294,13 @@ const translations = {
     "contact.sub": "I'm looking for full stack or .NET backend developer roles, in-house or freelance. If you have an opening or a project, get in touch.",
     "contact.send": "Send email",
     "contact.cv": "Download CV",
+    "mail.title": "Get in touch",
+    "mail.sub": "Choose how you want to send me an email:",
+    "mail.gmail": "Open in Gmail",
+    "mail.outlook": "Open in Outlook",
+    "mail.app": "Use my email app",
+    "mail.copy": "Copy email",
+    "mail.copied": "Email copied!",
 
     "footer.text": "© 2026 <span>Alejandro Castro</span> — Designed and built in Medellín"
   }
@@ -324,3 +338,86 @@ const savedLang = (() => {
 const browserLang = (navigator.language || 'es').slice(0, 2);
 const initialLang = savedLang || (browserLang === 'en' ? 'en' : 'es');
 applyLang(initialLang);
+
+/* ============================
+   CONTACT DIALOG
+   A bare mailto: link does nothing when the visitor has no mail app
+   configured (common with webmail users), so the contact buttons open
+   a dialog with webmail, app and copy options. Without JS (or without
+   <dialog> support) the buttons fall back to their plain mailto: href.
+============================ */
+const CONTACT_EMAIL = 'alejandrocastrovelasquez.dev@outlook.com';
+const mailDialog = document.getElementById('mail-dialog');
+const mailCopyBtn = document.getElementById('mail-copy');
+
+if (mailDialog && typeof mailDialog.showModal === 'function') {
+  document.querySelectorAll('[data-mail]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      mailDialog.showModal();
+    });
+  });
+
+  // Close when clicking the backdrop (the dialog itself has no padding,
+  // so a click whose target is the dialog element is outside the content).
+  mailDialog.addEventListener('click', e => {
+    if (e.target === mailDialog) mailDialog.close();
+  });
+}
+
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  (mailDialog || document.body).appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+  ta.remove();
+  if (!ok) throw new Error('copy failed');
+}
+
+// The async Clipboard API can reject or stay pending (no permission, no
+// focus), so it gets one second before falling back to execCommand.
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await Promise.race([
+        navigator.clipboard.writeText(text),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1000)),
+      ]);
+      return;
+    } catch (_) { /* fall through to the legacy method */ }
+  }
+  legacyCopy(text);
+}
+
+if (mailCopyBtn) {
+  const label = mailCopyBtn.querySelector('span');
+  const icon = mailCopyBtn.querySelector('i');
+  let resetTimer;
+
+  mailCopyBtn.addEventListener('click', () => {
+    const dict = translations[document.documentElement.lang] || translations.es;
+    copyText(CONTACT_EMAIL)
+      .then(() => {
+        mailCopyBtn.classList.add('copied');
+        icon.className = 'fa-solid fa-check';
+        label.textContent = dict['mail.copied'];
+      })
+      .catch(() => {
+        label.textContent = CONTACT_EMAIL;
+      })
+      .finally(() => {
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          const d = translations[document.documentElement.lang] || translations.es;
+          mailCopyBtn.classList.remove('copied');
+          icon.className = 'fa-regular fa-copy';
+          label.textContent = d['mail.copy'];
+        }, 2200);
+      });
+  });
+}

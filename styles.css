@@ -1257,3 +1257,97 @@ footer span { color: var(--accent); }
   .project-link, .social-btn, .nav-links a,
   .nav-logo, .lang-switch button { cursor: pointer; }
 }
+
+/* ============================
+   CONTACT DIALOG
+   (the native <dialog> renders in the top layer, above the custom
+   cursor, so it restores the system cursor inside it)
+============================ */
+.mail-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(420px, calc(100vw - 32px));
+  background: var(--bg-2);
+  color: var(--text-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+.mail-dialog, .mail-dialog * { cursor: auto; }
+.mail-dialog a, .mail-dialog button { cursor: pointer; }
+.mail-dialog::backdrop {
+  background: rgba(10,9,7,0.7);
+  backdrop-filter: blur(4px);
+}
+.mail-dialog[open] { animation: mailIn 0.2s ease; }
+@keyframes mailIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.mail-dialog-inner {
+  position: relative;
+  padding: 28px 24px 24px;
+}
+.mail-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+.mail-close:hover { color: var(--accent); border-color: var(--border-accent); }
+.mail-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mail-title {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.mail-sub {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  margin-bottom: 14px;
+}
+.mail-address {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  border: 1px dashed var(--border-accent);
+  border-radius: 6px;
+}
+.mail-options {
+  display: grid;
+  gap: 8px;
+}
+.mail-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-1);
+  text-decoration: none;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.mail-opt i { width: 18px; text-align: center; color: var(--accent); }
+.mail-opt:hover, .mail-opt:focus-visible {
+  background: var(--accent-dim);
+  border-color: var(--border-accent);
+  outline: none;
+}
+.mail-opt.copied { color: var(--ok); border-color: rgba(157,191,122,0.4); }
+.mail-opt.copied i { color: var(--ok); }

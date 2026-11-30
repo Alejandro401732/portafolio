@@ -71,7 +71,7 @@
         Desarrollo aplicaciones web de extremo a extremo con <strong>C#/.NET, React, Node.js y SQL</strong>, y automatizo procesos de negocio con CRM, chatbots e IA. Diplomado en Inteligencia Artificial y certificado por Odoo S.A. en Odoo funcional. Vengo de la logística y el servicio al cliente, así que entiendo los procesos que el software tiene que resolver.
       </p>
       <div class="hero-cta">
-        <a href="mailto:alejandrocastrovelasquez.dev@outlook.com" class="btn-primary">
+        <a href="mailto:alejandrocastrovelasquez.dev@outlook.com" class="btn-primary" data-mail>
           <i class="fa-solid fa-envelope"></i> <span data-i18n="hero.cta.contact">Contactar</span>
         </a>
         <a href="cv/CV_Alejandro_Castro.pdf" download class="btn-ghost">
@@ -469,7 +469,7 @@
           Busco oportunidades como desarrollador full stack o backend .NET, en empresa o como freelance. Si tienes una vacante o un proyecto, escríbeme.
         </p>
         <div class="contact-buttons">
-          <a href="mailto:alejandrocastrovelasquez.dev@outlook.com" class="btn-primary">
+          <a href="mailto:alejandrocastrovelasquez.dev@outlook.com" class="btn-primary" data-mail>
             <i class="fa-solid fa-envelope"></i>
             <span data-i18n="contact.send">Enviar email</span>
           </a>
@@ -496,6 +496,34 @@
       <p data-i18n-html="footer.text">© 2026 <span>Alejandro Castro</span> — Diseñado y construido desde Medellín</p>
     </div>
   </footer>
+
+  <!-- CONTACT DIALOG: mailto alone fails when the visitor has no mail app configured -->
+  <dialog id="mail-dialog" class="mail-dialog" aria-labelledby="mail-dialog-title">
+    <form method="dialog" class="mail-dialog-inner">
+      <button type="submit" class="mail-close" value="close" aria-label="Cerrar / Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="mail-dialog-title" class="mail-title" data-i18n="mail.title">Escríbeme</h3>
+      <p class="mail-sub" data-i18n="mail.sub">Elige cómo quieres enviarme el correo:</p>
+      <p class="mail-address">alejandrocastrovelasquez.dev@outlook.com</p>
+      <div class="mail-options">
+        <a class="mail-opt" target="_blank" rel="noopener noreferrer"
+           href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=alejandrocastrovelasquez.dev@outlook.com">
+          <i class="fa-brands fa-google"></i> <span data-i18n="mail.gmail">Abrir en Gmail</span>
+        </a>
+        <a class="mail-opt" target="_blank" rel="noopener noreferrer"
+           href="https://outlook.live.com/mail/0/deeplink/compose?to=alejandrocastrovelasquez.dev@outlook.com">
+          <i class="fa-brands fa-microsoft"></i> <span data-i18n="mail.outlook">Abrir en Outlook</span>
+        </a>
+        <a class="mail-opt" href="mailto:alejandrocastrovelasquez.dev@outlook.com">
+          <i class="fa-solid fa-envelope-open"></i> <span data-i18n="mail.app">Usar mi app de correo</span>
+        </a>
+        <button type="button" class="mail-opt" id="mail-copy">
+          <i class="fa-regular fa-copy"></i> <span data-i18n="mail.copy">Copiar correo</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- JavaScript -->
   <script src="app.js"></script>
