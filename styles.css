@@ -287,7 +287,8 @@ nav .wrap {
 }
 .hero-email {
   font-family: var(--mono);
-  font-size: clamp(0.9rem, 2.2vw, 1rem);
+  font-size: clamp(0.8rem, 2.2vw, 1rem);
+  overflow-wrap: anywhere;
   color: var(--text-1);
   margin-bottom: 20px;
   opacity: 0;
